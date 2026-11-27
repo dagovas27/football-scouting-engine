@@ -6,6 +6,7 @@ Run with the local `.env` so the database credentials reach the process:
     uv run --env-file .env fse load all
     uv run --env-file .env fse build core
     uv run --env-file .env fse build link
+    uv run --env-file .env fse build spadl
 """
 
 from __future__ import annotations
@@ -29,8 +30,8 @@ def build_parser() -> argparse.ArgumentParser:
     build = sub.add_parser("build", help="rebuild derived layers from raw (idempotent)")
     build.add_argument(
         "layer",
-        choices=["core", "link"],
-        help="core: entity tables; link: Wyscout <-> Transfermarkt players",
+        choices=["core", "link", "spadl"],
+        help="core: entity tables; link: Wyscout <-> Transfermarkt players; spadl: SPADL actions",
     )
     return parser
 
@@ -65,6 +66,17 @@ def main(argv: list[str] | None = None) -> int:
 
                 for name in build_core(conn):
                     print(f"built {name}")
+            elif args.layer == "spadl":
+                from fse.etl.spadl import build_spadl
+
+                start = time.monotonic()
+
+                def progress(done: int, total: int) -> None:
+                    if done % 250 == 0 or done == total:
+                        print(f"  {done}/{total} matches ({time.monotonic() - start:.0f}s)")
+
+                n_matches, n_actions = build_spadl(conn, progress)
+                print(f"spadl: {n_actions:,} actions from {n_matches:,} matches")
             else:
                 from fse.etl.link import build_links
 

@@ -20,11 +20,13 @@ uv run --env-file .env fse db init       # create schemas and tables (idempotent
 uv run --env-file .env fse load all      # load Wyscout + Transfermarkt into raw (idempotent)
 uv run --env-file .env fse build core    # rebuild the core layer
 uv run --env-file .env fse build link    # link Wyscout and Transfermarkt players (ADR-0004)
+uv run --env-file .env fse build spadl   # convert Wyscout events to SPADL actions (ADR-0005, ~6 min)
 uv run --env-file .env pytest            # unit tests + database acceptance tests
 ```
 
 Example queries: [`sql/queries/brighton_minutes_2017_18.sql`](sql/queries/brighton_minutes_2017_18.sql),
-[`sql/queries/link_coverage.sql`](sql/queries/link_coverage.sql).
+[`sql/queries/link_coverage.sql`](sql/queries/link_coverage.sql),
+[`sql/queries/spadl_goals_vs_score.sql`](sql/queries/spadl_goals_vs_score.sql).
 
 ## Data attribution
 
