@@ -5,6 +5,7 @@ Run with the local `.env` so the database credentials reach the process:
     uv run --env-file .env fse db init
     uv run --env-file .env fse load all
     uv run --env-file .env fse build core
+    uv run --env-file .env fse build link
 """
 
 from __future__ import annotations
@@ -26,7 +27,11 @@ def build_parser() -> argparse.ArgumentParser:
     load.add_argument("source", choices=["wyscout", "transfermarkt", "all"])
 
     build = sub.add_parser("build", help="rebuild derived layers from raw (idempotent)")
-    build.add_argument("layer", choices=["core"])
+    build.add_argument(
+        "layer",
+        choices=["core", "link"],
+        help="core: entity tables; link: Wyscout <-> Transfermarkt players",
+    )
     return parser
 
 
@@ -55,10 +60,17 @@ def main(argv: list[str] | None = None) -> int:
                 load_transfermarkt(conn, settings.data_root)
             print(f"done in {time.monotonic() - start:.0f}s")
         elif args.command == "build":
-            from fse.etl import build_core
+            if args.layer == "core":
+                from fse.etl import build_core
 
-            for name in build_core(conn):
-                print(f"built {name}")
+                for name in build_core(conn):
+                    print(f"built {name}")
+            else:
+                from fse.etl.link import build_links
+
+                result = build_links(conn)
+                print(f"team links: {len(result.team_links)}")
+                print(f"player links: {len(result.links)}, review: {len(result.review)}")
     return 0
 
 
