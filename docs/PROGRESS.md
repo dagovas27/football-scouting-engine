@@ -48,7 +48,7 @@ postgres → raw-schema → minutes), then S2 (Wyscout ↔ Transfermarkt linking
 **Status:** done (pending PR review)
 
 ## 2026-11-27 — S2 — Player linking and SPADL ETL
-**Branch:** `feature/s2-player-linking` → `feature/s2-spadl` (stacked) · **PR:** pending
+**Branch:** `feature/s2-player-linking` → `feature/s2-spadl` (stacked) · **PR:** [#6](https://github.com/dagovas27/football-scouting-engine/pull/6), [#7](https://github.com/dagovas27/football-scouting-engine/pull/7) (merged)
 **Done:**
 - Typed core Transfermarkt tables (`tm_player` without snapshot columns, `tm_club`, `tm_valuation`,
   `tm_appearance`) built by `fse build core`.
@@ -71,6 +71,20 @@ postgres → raw-schema → minutes), then S2 (Wyscout ↔ Transfermarkt linking
   ones; 4 goals are recorded by Wyscout on a corner or a save without a shot event.
 - Wyscout `teamsData.score` is the 90-minute score; `scoreET` holds the result after extra time.
 - SPADL is stored in the standard orientation (home team attacks left to right).
-**Blockers / open questions:** approve (or not) manual overrides for the five review players.
-**Next session starts with:** push both branches and open the PRs; then S3 (own xG + VAEP) once approved.
+**Blockers / open questions:** manual overrides resolved on 2026-11-30 (see next entry).
+**Next session starts with:** S3 (own xG + VAEP) once approved.
+**Status:** done
+
+## 2026-11-30 — S2 — Manual player links
+**Branch:** `fix/s2-link-overrides` · **PR:** pending
+**Done:**
+- Manual links approved for Shinji Okazaki (no birth date in Transfermarkt) and Julian Palmieri (birth
+  dates 375 days apart); both checked by name, 2017/18 club and unused Transfermarkt id.
+- Coverage: all 1,628 players with > 900 minutes linked; 1,626 (99.88%) with a 2018 value. The two
+  without value (Toulalan, Otávio) have no Transfermarkt valuation in the year before 2018-06-30.
+**Decisions:** David Simón (719 min), Vagner (106) and Julian Schieber (54) stay unlinked: below the
+900-minute threshold, no analytical value.
+**Data/quality findings:** none new.
+**Blockers / open questions:** none.
+**Next session starts with:** S3 (own xG + VAEP) once approved.
 **Status:** done (pending PR review)

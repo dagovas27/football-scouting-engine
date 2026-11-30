@@ -1,3 +1,5 @@
 # Manual Wyscout -> Transfermarkt player links (ADR-0004). They win over every automatic tier.
 # Add a row only after checking the player by hand; `note` says why the automatic tiers miss it.
 wy_player_id,tm_player_id,note
+14763,79642,Shinji Okazaki: no birth date in Transfermarkt; same name and club (Leicester City) in 2017/18
+25919,45237,Julian Palmieri: birth dates 375 days apart; same name and club (FC Metz) in 2017/18

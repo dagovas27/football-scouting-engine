@@ -71,9 +71,11 @@ used. `core.tm_player` deliberately omits current club, current value and contra
 
 ## Consequences
 
-- S2 target met: 99.75% of players with > 900 minutes have a value as of 2018-06-30 (target ≥ 97%);
-  all 24 Brighton players are linked. Evidence: `docs/data-inspection/s2-player-linking.md`.
-- Five players stay in `core.player_link_review`; they are resolved only through the overrides file.
+- S2 target met: 99.75% of players with > 900 minutes have a value as of 2018-06-30 with the automatic
+  tiers alone, 99.88% with two manual links (Okazaki, Palmieri; 2026-11-30); target ≥ 97%. All 24
+  Brighton players are linked. Evidence: `docs/data-inspection/s2-player-linking.md`.
+- Three players under 900 minutes stay in `core.player_link_review` by decision (no analytical value);
+  any of them can be linked later through the overrides file.
 - Downstream code joins Wyscout to Transfermarkt only through `core.player_link`.
 - `fse build link` must run after every `fse build core` (the links have no foreign keys, so a core
   rebuild does not fail, but new players would stay unlinked until the links are rebuilt).
