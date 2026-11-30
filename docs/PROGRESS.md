@@ -46,3 +46,31 @@
 **Next session starts with:** push the four stacked branches and open PRs (merge order: environment →
 postgres → raw-schema → minutes), then S2 (Wyscout ↔ Transfermarkt linking) once approved.
 **Status:** done (pending PR review)
+
+## 2026-11-27 — S2 — Player linking and SPADL ETL
+**Branch:** `feature/s2-player-linking` → `feature/s2-spadl` (stacked) · **PR:** pending
+**Done:**
+- Typed core Transfermarkt tables (`tm_player` without snapshot columns, `tm_club`, `tm_valuation`,
+  `tm_appearance`) built by `fse build core`.
+- `fse build link`: Wyscout ↔ Transfermarkt linking in three passes (birth date + name tiers, club mapping
+  by vote, club fallback), `core.team_link`, `core.player_link`, `core.player_link_review` and a manual
+  overrides file (ADR-0004).
+- **S2 acceptance met:** 1,624 of 1,628 players with > 900 minutes (99.75%) have a 2018-06-30 value
+  (target ≥ 97%; Phase 0 reached 96.6%). 98/98 teams mapped; all 24 Brighton players linked, including
+  Dale Stephens.
+- `fse build spadl`: 1,941 matches → 2,464,084 SPADL actions with socceraction 1.5.3 (ADR-0005).
+- 52/52 tests pass (unit + database); `ruff` clean.
+**Decisions:** [ADR-0004](decisions/ADR-0004-player-linking.md) (adds tiers `first_name`,
+`club_name_dob1y`, `club_dob` to D1), [ADR-0005](decisions/ADR-0005-spadl-conversion.md). Dependencies
+`pandas` 2.3.3 and `socceraction` 1.5.3 approved; `multimethod<2` constraint for pandera 0.17.
+**Data/quality findings:**
+- Every link from the club and first-name tiers (84) was checked by hand; no wrong link found.
+- Five players stay in review (Okazaki and Schieber have no birth date in Transfermarkt; Palmieri and
+  David Simón differ by > 1 year; Vagner has no 2017/18 Transfermarkt appearance).
+- SPADL goals equal the official score in 99.89% of club-league team-matches and 100% of World Cup/Euro
+  ones; 4 goals are recorded by Wyscout on a corner or a save without a shot event.
+- Wyscout `teamsData.score` is the 90-minute score; `scoreET` holds the result after extra time.
+- SPADL is stored in the standard orientation (home team attacks left to right).
+**Blockers / open questions:** approve (or not) manual overrides for the five review players.
+**Next session starts with:** push both branches and open the PRs; then S3 (own xG + VAEP) once approved.
+**Status:** done (pending PR review)

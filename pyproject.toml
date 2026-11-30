@@ -5,7 +5,9 @@ description = "Football Scouting & Valuation Engine for budget-constrained clubs
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
+    "pandas>=2.3,<2.4",
     "psycopg[binary]>=3.2,<4",
+    "socceraction>=1.5.3,<1.6",
 ]
 
 [project.scripts]
@@ -20,6 +22,10 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]
 build-backend = "uv_build"
+
+[tool.uv]
+# pandera 0.17 (pulled in by socceraction 1.5) imports `multimethod.overload`, removed in multimethod 2.
+constraint-dependencies = ["multimethod<2"]
 
 [tool.ruff]
 line-length = 100
