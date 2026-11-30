@@ -40,9 +40,8 @@ def test_coverage_meets_d1_target(conn):
     sql = (Path(SQL_DIR) / "queries" / "link_coverage.sql").read_text(encoding="utf-8")
     rows = {r[0]: r[1:] for r in conn.execute(sql).fetchall()}
     players, linked, with_value, share = rows["All"]
-    assert players == 1628
+    assert (players, linked, with_value) == (1628, 1628, 1626)
     assert share >= Decimal("0.97")
-    assert linked >= 1620
 
 
 def test_every_brighton_player_is_linked(conn):
@@ -62,6 +61,8 @@ def test_every_brighton_player_is_linked(conn):
         (14781, 30059, "first_name"),  # Lars Bender (twin, same club in 2017/18)
         (14803, 29993, "first_name"),  # Sven Bender
         (7941, 50935, "club_dob"),  # Javier Hernández = "Chicharito"
+        (14763, 79642, "manual"),  # Shinji Okazaki: no birth date in Transfermarkt
+        (25919, 45237, "manual"),  # Julian Palmieri: birth dates 375 days apart
     ],
 )
 def test_known_hard_cases(conn, wy_id, tm_id, tier):
