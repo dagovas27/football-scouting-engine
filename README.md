@@ -19,10 +19,12 @@ docker compose up -d --wait   # PostgreSQL 16 on 127.0.0.1:${FSE_DB_PORT}
 uv run --env-file .env fse db init       # create schemas and tables (idempotent)
 uv run --env-file .env fse load all      # load Wyscout + Transfermarkt into raw (idempotent)
 uv run --env-file .env fse build core    # rebuild the core layer
+uv run --env-file .env fse build link    # link Wyscout and Transfermarkt players (ADR-0004)
 uv run --env-file .env pytest            # unit tests + database acceptance tests
 ```
 
-Example query: [`sql/queries/brighton_minutes_2017_18.sql`](sql/queries/brighton_minutes_2017_18.sql).
+Example queries: [`sql/queries/brighton_minutes_2017_18.sql`](sql/queries/brighton_minutes_2017_18.sql),
+[`sql/queries/link_coverage.sql`](sql/queries/link_coverage.sql).
 
 ## Data attribution
 

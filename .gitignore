@@ -19,6 +19,7 @@ __pycache__/
 # Data never lives in the repo
 data/
 *.csv
+!config/player_link_overrides.csv
 *.parquet
 
 # Local, non-versioned outputs
